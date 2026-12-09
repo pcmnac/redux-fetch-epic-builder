@@ -2,7 +2,7 @@
   "name": "redux-fetch-epic-builder",
   "description": "A utility lib to build \"fetch actions\" and generic epics handled by redux-observable.",
   "author": "pcmnac",
-  "version": "1.4.1",
+  "version": "2.0.0",
   "license": "MIT",
   "type": "commonjs",
   "main": "./dist-modules/index.js",
