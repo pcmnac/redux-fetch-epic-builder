@@ -14,7 +14,9 @@
   },
   "files": [
     "src",
-    "types"
+    "types",
+    "skills",
+    "llms.txt"
   ],
   "sideEffects": false,
   "scripts": {

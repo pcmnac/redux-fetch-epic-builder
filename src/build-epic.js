@@ -83,6 +83,14 @@ const alwaysValid = () => true;
  * - dispatching `X_CANCEL` abandons the requests still in flight;
  * - `override: true` keeps only the latest request (`switchMap`), otherwise they run concurrently (`mergeMap`).
  *
+ * @example
+ * const loadPosts = buildEpic('posts/LOAD', (action) => fetch(`/api/posts?page=${action.page}`).then((r) => r.json()), {
+ *   valid: (action) => action.page >= 1,
+ *   override: true,
+ * });
+ * // dispatch({ type: 'posts/LOAD', page: 1 }) emits posts/LOAD_SUCCESS { payload, parent },
+ * // posts/LOAD_ERROR { error, parent } or posts/LOAD_INVALID { parent }.
+ *
  * @template [TAction=RequestAction]
  * @template [TState=any]
  * @template [TPayload=any]
