@@ -6,7 +6,7 @@
 
 - [README](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/README.md): install, usage, the actions, options, cancelling, the HTTP helper, TypeScript.
 - [Migrating from 7 to 8](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/docs/migration.md): what changed in the API and the action shape.
-- [Type definitions](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/types/index.d.ts): the exact signatures.
+- [Source with JSDoc types](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/src/build-epic.js): the exact signatures (the `.d.ts` files are generated from it).
 - [Example duck](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/examples/posts-duck.js): actions, reducer and epics for a list of posts.
 - [Decision records](https://github.com/pcmnac/redux-fetch-epic-builder/tree/main/docs/adr): why the peer ranges, the module format and the core are what they are.
 

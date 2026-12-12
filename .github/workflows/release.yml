@@ -32,7 +32,11 @@ jobs:
       - run: npm run check
       - run: npm audit
       - name: Pack
+        # ignore-scripts=true turns prepack off, so the declarations are generated here, then verified by npm run check's
+        # test:pack step on the exact tarball content
         run: |
+          npm run types
+          npm run test:pack
           npm pack --silent
           sha256sum redux-fetch-epic-builder-*.tgz > SHA256SUMS
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -75,7 +79,8 @@ jobs:
             redux-fetch-epic-builder-*.tgz SHA256SUMS sbom.cdx.json
 
   npm:
-    # Off until the repository variable NPM_PUBLISH is "true". Uses npm trusted publishing (OIDC): no token is stored.
+    # Off until the repository variable NPM_PUBLISH is "true". Publishes the very tarball that was checked, attested and
+    # attached to the release, with npm trusted publishing (OIDC): no token is stored.
     if: vars.NPM_PUBLISH == 'true'
     needs: build
     runs-on: ubuntu-latest
@@ -84,9 +89,11 @@ jobs:
       contents: read
       id-token: write
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: package
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           registry-url: https://registry.npmjs.org
-      - run: npm publish --provenance --access public
+      - run: npm publish ./redux-fetch-epic-builder-*.tgz --provenance --access public
