@@ -1,6 +1,12 @@
 import queryString from 'query-string';
 
+/** A non-2xx answer. */
 class FetchError extends Error {
+  /**
+   * @param {number} status HTTP status code.
+   * @param {string} message
+   * @param {Promise<any>} json Promise of the parsed error body.
+   */
   constructor(status, message, json) {
     super(message);
     this.name = 'FetchError';
@@ -11,10 +17,32 @@ class FetchError extends Error {
 }
 
 /**
- * Returns a `fetch(action)` function for `buildEpic` that performs an HTTP request described by the action:
- * `host`, `path`, `query`, `method` (default `get`), `body`, `contentType`, `mode`, `credentials` and
- * `includeJwtToken` (default `true`). It resolves with the parsed JSON body; a non-2xx answer rejects
- * with a `FetchError` whose `json` is a Promise of the error body.
+ * @typedef {object} HttpActionFields
+ * @property {string} [host] Overrides `defaultHost`.
+ * @property {string} [path]
+ * @property {Record<string, any>} [query] Serialized with `query-string`.
+ * @property {string} [method] Default `get`.
+ * @property {BodyInit | null} [body]
+ * @property {string} [contentType]
+ * @property {RequestMode} [mode]
+ * @property {RequestCredentials} [credentials]
+ * @property {boolean} [includeJwtToken] Send `Authorization: Bearer <jwtGetter()>`. Default `true`.
+ */
+
+/** @typedef {{ type: string } & HttpActionFields} HttpAction */
+
+/**
+ * @typedef {object} HttpFetchOptions
+ * @property {string} [defaultHost] Host used when an action has no `host`.
+ * @property {() => string} [jwtGetter] Returns the token sent as a bearer token.
+ */
+
+/**
+ * Returns a `fetch(action)` function for `buildEpic` that performs the HTTP request an action describes.
+ * It resolves with the parsed JSON body; a non-2xx answer rejects with a `FetchError`.
+ *
+ * @param {HttpFetchOptions} [options]
+ * @returns {(action: HttpAction) => Promise<any>}
  */
 function createHttpFetch({ defaultHost = '', jwtGetter } = {}) {
   return ({

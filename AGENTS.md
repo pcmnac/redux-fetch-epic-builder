@@ -8,7 +8,7 @@ HTTP `fetch` for it.
 ## Layout
 
 - `src/`: the library, published as is: `build-epic.js` (core), `http.js` (optional HTTP fetch), `types.js` (derived action types), `index.js`.
-- `types/index.d.ts`: hand-written TypeScript types; `test/types/usage.ts` is compiled against them (`npm run test:types`).
+- Types are JSDoc in `src/`. `npm run types` generates `types/*.d.ts` (gitignored, shipped in the package); `test/types/usage.js` is compiled against the JSDoc (`npm run test:types`); `scripts/check-pack.mjs` checks the tarball contents.
 - `test/`: Vitest tests. `examples/`: runnable examples, also run by the tests.
 - `.github/workflows/`: `ci.yml` (check, audit, dependency review) and `codeql.yml`.
 - `docs/adr/`: decision records.
@@ -16,8 +16,8 @@ HTTP `fetch` for it.
 ## Commands
 
 - `npm ci`: install (npm only, lockfile is `package-lock.json`).
-- `npm run check`: lint, format check, tests and type check. This is what CI runs; run it before a PR.
-- `npm run lint`, `npm run format` (writes), `npm run format:check`, `npm test`, `npm run test:types`.
+- `npm run check`: lint, format check, tests, type generation, type test and package check. This is what CI runs; run it before a PR.
+- `npm run lint`, `npm run format` (writes), `npm run format:check`, `npm test`, `npm run types`, `npm run test:types`, `npm run test:pack`.
 
 ## Conventions
 
@@ -31,6 +31,7 @@ HTTP `fetch` for it.
 
 ## Do not
 
+- Do not write `.ts` or `.d.ts` by hand: document the API with JSDoc in `src/`.
 - Do not add `^`, `~` or `*` ranges, or loosen `.npmrc`.
 - Do not switch package manager or commit a different lockfile.
 - Do not add a build step or Babel: the package ships `src/` as native ES modules (ADR 0006).

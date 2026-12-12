@@ -10,7 +10,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - `buildEpic(type, fetch, { valid, override })`: an epic around any `fetch` function (Promise, Observable or plain value).
 - `<TYPE>_INVALID` (when `valid` returns false) and `<TYPE>_CANCEL` (abandons the requests in flight); `override` keeps only the latest request.
 - `createHttpFetch({ defaultHost, jwtGetter })`: the HTTP behaviour of version 7 as an optional `fetch`.
-- TypeScript definitions, a runnable example and a test with a real Redux store.
+- Type declarations generated from JSDoc by `tsc` (no hand-written TypeScript), a runnable example and a test with a real Redux store.
 - Support for RxJS 6 and 7 and redux-observable 1.2 to 2; CI tests both ends.
 
 ### Changed
