@@ -1,6 +1,6 @@
 # redux-fetch-epic-builder
 
-> Build redux-observable epics from any fetch function. `buildEpic(type, fetch, { valid, override })` calls `fetch(action, state)` (a Promise, an Observable or a plain value) and emits `<TYPE>_SUCCESS`, `<TYPE>_ERROR` or `<TYPE>_INVALID`; `<TYPE>_CANCEL` stops requests in flight. Native ES modules, TypeScript types, RxJS 6 or 7, redux-observable 1.2 to 2. MIT licensed.
+> Build redux-observable epics from any fetch function. `buildEpic(type, fetch, { valid, override })` calls `fetch(action, state)` (a Promise, an Observable or a plain value) and emits `<TYPE>_SUCCESS`, `<TYPE>_ERROR` or `<TYPE>_INVALID`; `<TYPE>_CANCEL` stops requests in flight. Native ES modules, TypeScript types, RxJS 6 or 7, redux-observable 1.2 to 3. MIT licensed.
 
 ## Documentation
 
