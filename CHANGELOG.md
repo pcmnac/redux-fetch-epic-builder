@@ -5,6 +5,8 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [8.0.0] - 2026-12-12
+
 ### Added
 
 - `buildEpic(type, fetch, { valid, override })`: an epic around any `fetch` function (Promise, Observable or plain value).
@@ -29,5 +31,6 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 Previous release: RxJS 5, redux-observable 0.x, `createBuilder`.
 
-[Unreleased]: https://github.com/pcmnac/redux-fetch-epic-builder/compare/v7.0.0...HEAD
+[Unreleased]: https://github.com/pcmnac/redux-fetch-epic-builder/compare/v8.0.0...HEAD
+[8.0.0]: https://github.com/pcmnac/redux-fetch-epic-builder/compare/v7.0.0...v8.0.0
 [7.0.0]: https://github.com/pcmnac/redux-fetch-epic-builder/releases/tag/v7.0.0
