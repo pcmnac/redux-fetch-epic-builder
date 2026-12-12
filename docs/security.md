@@ -48,5 +48,5 @@ To verify a downloaded tarball:
 
 ```sh
 sha256sum -c SHA256SUMS
-gh attestation verify pcmnac-redux-fetch-epic-builder-8.0.0.tgz --repo pcmnac/redux-fetch-epic-builder
+gh attestation verify pcmnac-redux-fetch-epic-builder-8.1.0.tgz --repo pcmnac/redux-fetch-epic-builder
 ```
