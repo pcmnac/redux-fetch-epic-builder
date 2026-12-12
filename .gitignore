@@ -11,4 +11,4 @@ pnpm-debug.log*
 .vscode/
 *.swp
 .DS_Store
-types/
+/types/
