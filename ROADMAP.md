@@ -4,7 +4,7 @@ What is planned, in rough order. It is a statement of intent, not a promise; the
 
 ## Next
 
-- **8.0.0 and 8.1.0:** the agnostic core on RxJS 6 and 7 (this is the first release of that line).
+- **8.0.0 to 8.1.1:** the agnostic core on RxJS 6 and 7 (this is the first release of that line).
 - **redux-observable 3:** widen the peer range when it is stable, with a CI job for it.
 
 ## Later
