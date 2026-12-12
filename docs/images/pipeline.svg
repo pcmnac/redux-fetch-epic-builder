@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 220" role="img" aria-labelledby="t d">
+  <title id="t">Inside the epic</title>
+  <desc id="d">An action of the built type is checked by valid, then your fetch runs. A cancel action stops it. The result becomes a success, error or invalid action carrying the parent action.</desc>
+  <rect width="900" height="220" rx="16" fill="#0f1b33"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">
+    <rect x="30" y="80" width="130" height="60" rx="10" fill="#22304f" stroke="#8ba6e6" stroke-width="2"/>
+    <text x="95" y="116" fill="#ffffff" text-anchor="middle">ofType(X)</text>
+
+    <rect x="210" y="80" width="130" height="60" rx="30" fill="#2d4a8a" stroke="#8ba6e6" stroke-width="2"/>
+    <text x="275" y="116" fill="#ffffff" text-anchor="middle">valid()</text>
+
+    <rect x="390" y="80" width="150" height="60" rx="10" fill="#22304f" stroke="#8ba6e6" stroke-width="2"/>
+    <text x="465" y="108" fill="#ffffff" text-anchor="middle">fetch(action,</text>
+    <text x="465" y="128" fill="#ffffff" text-anchor="middle">state)</text>
+
+    <rect x="620" y="30" width="250" height="34" rx="8" fill="#1d4d3b" stroke="#6fd3a5" stroke-width="2"/>
+    <text x="745" y="52" fill="#ffffff" text-anchor="middle">X_SUCCESS { payload, parent }</text>
+    <rect x="620" y="93" width="250" height="34" rx="8" fill="#5a2a2f" stroke="#ef8c95" stroke-width="2"/>
+    <text x="745" y="115" fill="#ffffff" text-anchor="middle">X_ERROR { error, parent }</text>
+    <rect x="620" y="156" width="250" height="34" rx="8" fill="#4d4320" stroke="#e8c96a" stroke-width="2"/>
+    <text x="745" y="178" fill="#ffffff" text-anchor="middle">X_INVALID { parent }</text>
+  </g>
+  <g stroke="#8ba6e6" stroke-width="2" fill="none">
+    <path d="M162 110 H206"/><path d="M200 104 l8 6 -8 6"/>
+    <path d="M342 110 H386"/><path d="M380 104 l8 6 -8 6"/>
+    <path d="M542 100 C580 100 580 47 616 47"/><path d="M610 41 l8 6 -8 6"/>
+    <path d="M542 110 H616"/><path d="M610 104 l8 6 -8 6"/>
+    <path d="M275 142 C275 175 560 173 616 173"/><path d="M610 167 l8 6 -8 6"/>
+  </g>
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#9fb0d8">
+    <text x="288" y="168">false</text>
+    <text x="352" y="102">true</text>
+    <text x="400" y="196">X_CANCEL abandons the call; override: true keeps only the latest</text>
+  </g>
+</svg>

@@ -13,3 +13,4 @@ To add one: copy the last file, use the next number (`NNNN-short-title.md`), set
 | [0004](./0004-ci-and-security-scanning.md)           | CI and security scanning                       | Accepted                      |
 | [0005](./0005-agnostic-core-rxjs-6-7.md)             | An agnostic core on RxJS 6 and 7               | Accepted                      |
 | [0006](./0006-native-es-modules-no-build.md)         | Native ES modules, no build step               | Accepted                      |
+| [0007](./0007-docs-site-on-zensical.md)              | Documentation site on Zensical                 | Accepted                      |

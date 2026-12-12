@@ -15,7 +15,7 @@ source and what people run.
   and no `build` script. Types are written as JSDoc in the sources; `tsc` (`checkJs`) checks them and generates `types/*.d.ts`,
   which are not committed. `ignore-scripts=true` turns `prepack` off, so the release workflow runs `npm run types` explicitly and
   `scripts/check-pack.mjs` fails if the tarball lacks the declarations. `test/types/usage.js` is compiled against the JSDoc types.
-- ESM only. Node 22+ can also `require()` the package; bundlers read it natively.
+- ESM only. Node 22.12+ can also `require()` the package; bundlers read it natively.
 - `query-string` moves to 10.x (ESM only) and the `decode-uri-component` override is removed.
 
 ## Consequences

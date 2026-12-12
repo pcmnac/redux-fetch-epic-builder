@@ -12,3 +12,6 @@ pnpm-debug.log*
 *.swp
 .DS_Store
 /types/
+_site/
+docs/javascripts/mermaid.min.js
+.venv-docs/
