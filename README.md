@@ -1,11 +1,16 @@
 # redux-fetch-epic-builder
 
+[![npm](https://img.shields.io/npm/v/@pcmnac/redux-fetch-epic-builder)](https://www.npmjs.com/package/@pcmnac/redux-fetch-epic-builder)
+[![CI](https://github.com/pcmnac/redux-fetch-epic-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/redux-fetch-epic-builder/actions/workflows/ci.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/pcmnac/redux-fetch-epic-builder/badge)](https://scorecard.dev/viewer/?uri=github.com/pcmnac/redux-fetch-epic-builder)
+[![license](https://img.shields.io/npm/l/@pcmnac/redux-fetch-epic-builder)](LICENSE)
+
 Build [redux-observable](https://redux-observable.js.org/) epics from any `fetch` function. You write the call, the library
 writes the epic: success, error, validation and cancellation actions, concurrent or latest-only.
 
 **In short:** `buildEpic(type, fetch, { valid, override })` returns an epic that answers each action of `type` by calling
 `fetch(action, state)` (a Promise, an Observable or a plain value) and emitting `<TYPE>_SUCCESS`, `<TYPE>_ERROR` or
-`<TYPE>_INVALID`. Native ES modules, TypeScript types included (generated from JSDoc), RxJS 6 or 7, redux-observable 1.2 to 2, MIT licensed.
+`<TYPE>_INVALID`. Native ES modules, TypeScript types included (generated from JSDoc), RxJS 6 or 7, redux-observable 1.2 to 3, MIT licensed.
 
 **Documentation:** <https://pcmnac.github.io/redux-fetch-epic-builder/>: concepts with diagrams, recipes, a [comparison with RTK Query and others](docs/comparison.md), the API reference and the migration guide. A runnable Vite app is in [examples/vite-app](examples/vite-app).
 
