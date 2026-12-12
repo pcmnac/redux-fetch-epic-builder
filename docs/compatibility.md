@@ -35,6 +35,9 @@ The peer ranges are `rxjs ^6.5.0 || ^7.0.0` and `redux-observable >=1.2.0 <4`.
 - **ESM only.** Bundlers (Vite, webpack, esbuild, Rollup) read it directly. Node 22.12+ can also `require()` it.
 - **RxJS 6 needs a bundler.** `rxjs/operators` has no ESM `exports` map in RxJS 6, so plain Node cannot resolve it from an ES module.
   Frontend apps use a bundler anyway. With RxJS 7 the package also loads directly in Node.
+  Webpack 5 also needs `module.rules: [{ test: /\.m?js$/, resolve: { fullySpecified: false } }]` with RxJS 6, because it resolves
+  imports inside ES modules as fully specified. Vite and esbuild need nothing. CI builds a consumer with esbuild and webpack on
+  both RxJS lines (`scripts/smoke-bundler.mjs`).
 - **No side effects.** `"sideEffects": false`, so bundlers can drop what you do not import.
 
 ## TypeScript

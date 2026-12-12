@@ -26,6 +26,44 @@ jobs:
       - run: npm run check
       - run: npm audit
 
+  # The package declares node >=22: run the tests on the lowest and the newest LTS lines.
+  node:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  # Packs the library, installs the tarball in a scratch project and builds a consumer with a real bundler (RxJS 6 needs one).
+  bundlers:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { bundler: esbuild, rxjs: '7.8.2', observable: '2.0.0' }
+          - { bundler: esbuild, rxjs: '6.6.7', observable: '1.2.0' }
+          - { bundler: webpack, rxjs: '7.8.2', observable: '2.0.0' }
+          - { bundler: webpack, rxjs: '6.6.7', observable: '1.2.0' }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: node scripts/smoke-bundler.mjs ${{ matrix.bundler }} ${{ matrix.rxjs }} ${{ matrix.observable }}
+
   # The peer range covers two lines of RxJS and redux-observable; the dev dependencies are the newer ones, so the
   # older end is installed here without touching package.json.
   compat:
