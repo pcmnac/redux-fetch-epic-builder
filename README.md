@@ -3,6 +3,7 @@
 [![npm](https://img.shields.io/npm/v/@pcmnac/redux-fetch-epic-builder)](https://www.npmjs.com/package/@pcmnac/redux-fetch-epic-builder)
 [![CI](https://github.com/pcmnac/redux-fetch-epic-builder/actions/workflows/ci.yml/badge.svg)](https://github.com/pcmnac/redux-fetch-epic-builder/actions/workflows/ci.yml)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/pcmnac/redux-fetch-epic-builder/badge)](https://scorecard.dev/viewer/?uri=github.com/pcmnac/redux-fetch-epic-builder)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18065/badge)](https://www.bestpractices.dev/projects/18065)
 [![license](https://img.shields.io/npm/l/@pcmnac/redux-fetch-epic-builder)](LICENSE)
 
 Build [redux-observable](https://redux-observable.js.org/) epics from any `fetch` function. You write the call, the library
