@@ -9,6 +9,8 @@
 - [README](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/README.md): install, usage, the actions, options, cancelling, the HTTP helper, TypeScript.
 - [Migrating from 7 to 8](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/docs/migration.md): what changed in the API and the action shape.
 - [Source with JSDoc types](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/src/build-epic.js): the exact signatures (the `.d.ts` files are generated from it).
+- [Comparison with RTK Query, thunks, listeners and sagas](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/docs/comparison.md): when to use this library and when not.
+- [Vite example](https://github.com/pcmnac/redux-fetch-epic-builder/tree/main/examples/vite-app): a complete app with validation, latest-wins and cancellation.
 - [Use with AI assistants](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/docs/ai.md): rules to paste into a project and the agent skill shipped in the package.
 - [Agent skill](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/skills/redux-fetch-epic-builder/SKILL.md): a compact guide with the rules that are easy to get wrong.
 - [Example duck](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/examples/posts-duck.js): actions, reducer and epics for a list of posts.

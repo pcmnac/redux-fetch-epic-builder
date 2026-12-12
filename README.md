@@ -7,7 +7,7 @@ writes the epic: success, error, validation and cancellation actions, concurrent
 `fetch(action, state)` (a Promise, an Observable or a plain value) and emitting `<TYPE>_SUCCESS`, `<TYPE>_ERROR` or
 `<TYPE>_INVALID`. Native ES modules, TypeScript types included (generated from JSDoc), RxJS 6 or 7, redux-observable 1.2 to 2, MIT licensed.
 
-**Documentation:** <https://pcmnac.github.io/redux-fetch-epic-builder/>: concepts with diagrams, recipes, the API reference and the migration guide.
+**Documentation:** <https://pcmnac.github.io/redux-fetch-epic-builder/>: concepts with diagrams, recipes, a [comparison with RTK Query and others](docs/comparison.md), the API reference and the migration guide. A runnable Vite app is in [examples/vite-app](examples/vite-app).
 
 ## Install
 

@@ -4,3 +4,5 @@ _site
 docs/javascripts
 types
 .venv-docs
+examples/vite-app/dist
+examples/vite-app/package-lock.json
