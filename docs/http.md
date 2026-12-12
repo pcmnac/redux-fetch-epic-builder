@@ -33,16 +33,16 @@ const createPost = (post) => ({
 
 ## What an action can carry
 
-| Field                 | Default       | Meaning                                                                  |
-| --------------------- | ------------- | ------------------------------------------------------------------------ |
-| `host`                | `defaultHost` | Overrides the default host for this request.                             |
-| `path`                | `''`          | Appended to the host.                                                    |
-| `query`               | none          | Object serialized with `query-string` (`{ page: 2 }` becomes `?page=2`). |
-| `method`              | `get`         | HTTP method.                                                             |
-| `body`                | none          | Request body, passed to `fetch` as is (a JSON string, `FormData`, ...).  |
-| `contentType`         | none          | Sent as `Content-type`.                                                  |
-| `mode`, `credentials` | none          | Passed to `fetch`.                                                       |
-| `includeJwtToken`     | `true`        | `false` skips the token, and the need for a `jwtGetter`.                 |
+| Field                 | Default       | Meaning                                                                                                                                |
+| --------------------- | ------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `host`                | `defaultHost` | Overrides the default host for this request.                                                                                           |
+| `path`                | `''`          | Appended to the host.                                                                                                                  |
+| `query`               | none          | Object serialized with `URLSearchParams` (`{ page: 2 }` becomes `?page=2`; arrays repeat the key, `undefined` and `null` are skipped). |
+| `method`              | `get`         | HTTP method.                                                                                                                           |
+| `body`                | none          | Request body, passed to `fetch` as is (a JSON string, `FormData`, ...).                                                                |
+| `contentType`         | none          | Sent as `Content-type`.                                                                                                                |
+| `mode`, `credentials` | none          | Passed to `fetch`.                                                                                                                     |
+| `includeJwtToken`     | `true`        | `false` skips the token, and the need for a `jwtGetter`.                                                                               |
 
 The URL is `host + path + ('?' + query)`. The helper resolves with the parsed JSON body (`response.json()`).
 

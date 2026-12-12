@@ -28,7 +28,7 @@ Use `npm run format` to fix formatting.
 - Exact versions only: no `^`, `~` or `*` (`peerDependencies` are the exception). `.npmrc` enforces `save-exact`.
 - Install scripts are disabled (`ignore-scripts=true`); do not add dependencies that need them without discussion.
 - Keep `package-lock.json` in sync and keep npm as the package manager.
-- Pins for `rxjs`, `redux-observable` and `query-string` are deliberate; see `docs/adr/`.
+- Pins for `rxjs` and `redux-observable` are deliberate; see `docs/adr/`.
 - GitHub Actions stay pinned by SHA.
 
 ## Security

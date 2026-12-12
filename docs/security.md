@@ -9,8 +9,7 @@ To report a vulnerability, use the private advisory form described in
 
 ## What the library does at runtime
 
-It runs no code at install time, opens no network connection of its own, and has one runtime dependency (`query-string`, used only by
-the optional HTTP helper). `createHttpFetch` sends a token only when the action asks for it (`includeJwtToken`, default on) and only to
+It runs no code at install time, opens no network connection of its own, and has no runtime dependencies. `createHttpFetch` sends a token only when the action asks for it (`includeJwtToken`, default on) and only to
 the host you configured or put in the action.
 
 ## Protections in the repository

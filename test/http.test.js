@@ -8,6 +8,25 @@ afterEach(() => {
 });
 
 describe('createHttpFetch', () => {
+  it('serializes arrays as repeated keys and skips undefined and null', async () => {
+    const fetchMock = vi.fn(() => Promise.resolve(okResponse({})));
+    vi.stubGlobal('fetch', fetchMock);
+    const http = createHttpFetch({ defaultHost: 'https://api.test' });
+
+    await http({
+      type: 'X',
+      path: '/p',
+      includeJwtToken: false,
+      query: { tag: ['a', 'b c'], q: 'x&y', none: undefined, nul: null },
+    });
+    await http({ type: 'X', path: '/p', includeJwtToken: false, query: {} });
+
+    expect(fetchMock.mock.calls[0][0]).toBe(
+      'https://api.test/p?tag=a&tag=b+c&q=x%26y',
+    );
+    expect(fetchMock.mock.calls[1][0]).toBe('https://api.test/p');
+  });
+
   it('builds the URL from host, path and query and sends the bearer token', async () => {
     const fetchMock = vi.fn(() => Promise.resolve(okResponse({ ok: 1 })));
     vi.stubGlobal('fetch', fetchMock);
