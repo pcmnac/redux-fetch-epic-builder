@@ -10,12 +10,12 @@ description: Write redux-observable epics with @pcmnac/redux-fetch-epic-builder 
 
 ## Actions it emits
 
-| Situation                             | Action                                                      |
-| ------------------------------------- | ----------------------------------------------------------- |
+| Situation                             | Action                                                     |
+| ------------------------------------- | ---------------------------------------------------------- |
 | fetch resolved                        | `{ type: '<TYPE>_SUCCESS', payload, parent }`              |
 | fetch rejected, errored or threw      | `{ type: '<TYPE>_ERROR', error, parent }`                  |
 | `valid(action, state)` returned false | `{ type: '<TYPE>_INVALID', parent }` (fetch is not called) |
-| `<TYPE>_CANCEL` dispatched           | requests in flight are abandoned                            |
+| `<TYPE>_CANCEL` dispatched            | requests in flight are abandoned                           |
 
 `parent` is the action that started the request. Build the type names with `successType`, `errorType`, `invalidType`
 and `cancelType` instead of string concatenation.
