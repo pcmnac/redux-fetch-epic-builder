@@ -31,6 +31,12 @@ jobs:
   compat:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { rxjs: '7.8.2', observable: '2.0.0', redux: '4.2.1' }
+          - { rxjs: '6.6.7', observable: '1.2.0', redux: '4.2.1' }
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -38,7 +44,7 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
-      - run: npm install --no-save rxjs@6.6.7 redux-observable@1.2.0
+      - run: npm install --no-save rxjs@${{ matrix.rxjs }} redux-observable@${{ matrix.observable }} redux@${{ matrix.redux }}
       - run: npm test
 
   dependency-review:
