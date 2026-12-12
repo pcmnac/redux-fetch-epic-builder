@@ -1,14 +1,11 @@
 # redux-fetch-epic-builder
 
-A small utility to build "fetch actions" and generic epics for [redux-observable](https://redux-observable.js.org/).
-You dispatch a plain action that describes an HTTP request; the epic performs the `fetch` and emits a
-`<TYPE>_SUCCESS` or `<TYPE>_ERROR` action, so each endpoint needs no hand-written epic.
+Build [redux-observable](https://redux-observable.js.org/) epics from any `fetch` function. You write the call, the library
+writes the epic: success, error, validation and cancellation actions, concurrent or latest-only.
 
-## Requirements
-
-- Node.js >= 22 for development; the library itself runs wherever `fetch` and `Headers` exist (browsers, Node 18+).
-- Peer dependencies: `rxjs` `^5.4.3` and `redux-observable` `>=0.16.0 <1.0.0` (the epic relies on the RxJS 5
-  prototype operators and on `action$.ofType`, so it does not work with RxJS 6+/redux-observable 1+).
+**In short:** `buildEpic(type, fetch, { valid, override })` returns an epic that answers each action of `type` by calling
+`fetch(action, state)` (a Promise, an Observable or a plain value) and emitting `<TYPE>_SUCCESS`, `<TYPE>_ERROR` or
+`<TYPE>_INVALID`. Native ES modules, TypeScript types included, RxJS 6 or 7, redux-observable 1.2 to 2, MIT licensed.
 
 ## Install
 
@@ -16,119 +13,114 @@ You dispatch a plain action that describes an HTTP request; the epic performs th
 npm install redux-fetch-epic-builder
 ```
 
+Requirements: `rxjs` `^6.5.0 || ^7.0.0` and `redux-observable` `>=1.2.0 <3` as peer dependencies. The package is ESM only
+(Node 22+ can also `require()` it). With RxJS 6 use a bundler (webpack, Vite, esbuild); with RxJS 7 it also loads directly in Node.
+
 ## Usage
 
-`createBuilder(options)` returns a `buildEpic(type, mockFetch?)` function. Options:
+```js
+import { buildEpic, successType, errorType } from 'redux-fetch-epic-builder';
 
-| Option                                    | Purpose                                                                                               |
-| ----------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| `defaultHost`                             | Host used when an action has no `host`.                                                               |
-| `jwtGetter`                               | Returns the token sent as `Authorization: Bearer <token>` (required unless `includeJwtToken: false`). |
-| `useMocks`                                | When `true`, `buildEpic(type, mockFetch)` uses `mockFetch(action)` instead of the network.            |
-| `successTransformer` / `errorTransformer` | Receive the success/error action and may return an action, a Promise or an Observable.                |
+const LOAD_USER = 'user/LOAD';
 
-The dispatched action supports `type` (required), `host`, `path`, `query`, `method` (default `get`), `body`,
-`contentType`, `mode`, `credentials` and `includeJwtToken` (default `true`). The success action is
-`{ type, result, source }` and the error action is `{ type, error, source }`, where `source` is the original
-action. A non-2xx response produces a `FetchError` with `status` and `json` (a Promise of the response body).
-`successType(type)` and `errorType(type)` build the derived action types.
+const loadUser = (id) => ({ type: LOAD_USER, id });
 
-Example, following the "ducks" structure:
+// any function that returns a Promise, an Observable or a value
+const fetchUser = (action) =>
+  fetch(`/api/users/${action.id}`).then((r) => r.json());
 
-```javascript
-import {
-  createBuilder,
-  successType,
-  errorType,
-} from 'redux-fetch-epic-builder';
-import store from './store/configureStore';
+export const epics = [buildEpic(LOAD_USER, fetchUser)];
 
-const buildEpic = createBuilder({
-  jwtGetter: () => store.getState().app.jwt,
-});
-
-// action types
-const GET_COMMENTS = 'posts/GET_COMMENTS';
-const GET_COMMENTS_SUCCESS = successType(GET_COMMENTS);
-const GET_COMMENTS_ERROR = errorType(GET_COMMENTS);
-
-const actionTypes = {
-  GET_COMMENTS,
-  GET_COMMENTS_SUCCESS,
-  GET_COMMENTS_ERROR,
-};
-
-// reducer example
-function reducer(state = {}, action) {
+export function reducer(state = {}, action) {
   switch (action.type) {
-    case GET_COMMENTS_SUCCESS:
-      return {
-        ...state,
-        comments: action.result.data,
-      };
-    case GET_COMMENTS_ERROR:
-      return {
-        ...state,
-        comments: [],
-      };
+    case successType(LOAD_USER):
+      return { ...state, user: action.payload };
+    case errorType(LOAD_USER):
+      return { ...state, error: action.error };
   }
-
   return state;
 }
+```
 
-//action creators
+Dispatch `loadUser(7)` and the epic runs `fetchUser`. Register `epics` with `combineEpics` as usual.
 
-// get comments from a post
-const getComments = (id, page = 1) => ({
-  type: GET_COMMENTS, // (required) action type
-  host: 'http://myblog.com', // (optional, if a default was configured)
-  path: `/posts/${id}/comments`, // (optional) destination path
-  query: {
-    // (optional) query parameter object
-    page,
-  },
+### The actions
+
+| Action           | When                                             | Shape                       |
+| ---------------- | ------------------------------------------------ | --------------------------- |
+| `<TYPE>`         | You dispatch it (the request)                    | anything with a `type`      |
+| `<TYPE>_SUCCESS` | `fetch` resolved                                 | `{ type, payload, parent }` |
+| `<TYPE>_ERROR`   | `fetch` rejected, errored or threw synchronously | `{ type, error, parent }`   |
+| `<TYPE>_INVALID` | `valid(action, state)` returned `false`          | `{ type, parent }`          |
+| `<TYPE>_CANCEL`  | You dispatch it to stop the requests in flight   | anything with a `type`      |
+
+`parent` is the action that started the request, so a reducer can tell which request an answer belongs to.
+`successType`, `errorType`, `invalidType` and `cancelType` build the derived types.
+
+### Options
+
+```js
+buildEpic(type, fetch, { valid, override });
+```
+
+- `valid(action, state)` (default: always valid). Return `false` and the fetch is skipped and `<TYPE>_INVALID` is emitted.
+  `state` is the store state when the epic receives the action, which is **after** the reducer handled it.
+- `override` (default `false`). With `true` only the latest request counts: starting a new one abandons the one in flight
+  (`switchMap`), which is what a search box wants. Otherwise requests run concurrently (`mergeMap`).
+
+### Cancelling
+
+```js
+store.dispatch({ type: cancelType(LOAD_USER) }); // abandons every LOAD_USER still in flight
+```
+
+An abandoned request emits nothing.
+
+### An HTTP fetch, if you want one
+
+`createHttpFetch` returns a `fetch` function that performs the request an action describes:
+
+```js
+import { buildEpic, createHttpFetch } from 'redux-fetch-epic-builder';
+
+const http = createHttpFetch({
+  defaultHost: 'https://api.example.com',
+  jwtGetter: () => store.getState().session.token, // sent as Authorization: Bearer <token>
 });
 
-const actionCreators = {
-  getComments,
-};
-
-// epics
-const epics = [buildEpic(GET_COMMENTS)];
-
-export default reducer;
-
-export { actionTypes, actionCreators, epics };
+const epic = buildEpic('posts/LOAD', http);
+// dispatch({ type: 'posts/LOAD', path: '/posts', query: { page: 2 } })
 ```
 
-_posts.js_
+The action may carry `host`, `path`, `query`, `method` (default `get`), `body`, `contentType`, `mode`, `credentials` and
+`includeJwtToken` (default `true`; set `false` to skip the token and the need for `jwtGetter`). It resolves with the parsed
+JSON; a non-2xx answer rejects with a `FetchError` (`status`, and `json`, a Promise of the error body).
 
-```javascript
-import { combineEpics } from 'redux-observable';
-import { epics as posts } from 'ducks/posts';
+A full example, with a reducer and a real Redux store in a test, is in [examples/posts-duck.js](./examples/posts-duck.js).
 
-const rootEpic = combineEpics(...[...posts]);
+### TypeScript
 
-export default rootEpic;
-```
+The types ship with the package. `buildEpic<TAction, TState, TPayload>` types the action, the state and the payload.
 
-_epics/index.js_
+## Upgrading from 7
+
+Version 8 changes the action shape and the API. See [docs/migration.md](./docs/migration.md).
 
 ## Scripts
 
-| Script           | What it does                                              |
-| ---------------- | --------------------------------------------------------- |
-| `npm test`       | Runs the Vitest suite.                                    |
-| `npm run lint`   | ESLint (flat config).                                     |
-| `npm run format` | Prettier, writing changes (`format:check` only checks).   |
-| `npm run build`  | Babel build to `dist-es6` (ESM) and `dist-modules` (CJS). |
-| `npm run check`  | Lint, format check, tests and build (what CI runs).       |
+| Script               | What it does                                                 |
+| -------------------- | ------------------------------------------------------------ |
+| `npm test`           | Runs the Vitest suite.                                       |
+| `npm run lint`       | ESLint (flat config).                                        |
+| `npm run format`     | Prettier, writing changes (`format:check` only checks).      |
+| `npm run test:types` | Compiles `test/types/usage.ts` against the type definitions. |
+| `npm run check`      | Lint, format check, tests and type check (what CI runs).     |
 
 ## Project layout
 
-- `src/index.js`: the whole library (`createBuilder`, `successType`, `errorType`).
-- `test/`: Vitest tests (mocked and stubbed `fetch`).
-- `dist-es6/`, `dist-modules/`: build output, not committed; `exports` maps `import` to the former and `require` to the latter.
+- `src/`: the library, published as is (native ES modules, no build): `build-epic.js`, `http.js`, `types.js`.
+- `types/index.d.ts`: the TypeScript definitions.
+- `examples/`: a runnable duck; `test/`: unit tests, a test with a real Redux store, and the type test.
 
 ## Supply-chain protections
 

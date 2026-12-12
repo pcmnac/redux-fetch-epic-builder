@@ -1,6 +1,6 @@
 # 0002. Keep RxJS 5 and redux-observable 0.x
 
-- Status: Accepted
+- Status: Superseded by 0005
 - Date: 2026-12-09
 
 ## Context

@@ -1,6 +1,4 @@
 node_modules/
-dist-es6/
-dist-modules/
 coverage/
 *.tsbuildinfo
 npm-debug.log*

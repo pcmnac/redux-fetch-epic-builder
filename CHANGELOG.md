@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
+versions follow [Semantic Versioning](https://semver.org/).
+
+## [Unreleased]
+
+### Added
+
+- `buildEpic(type, fetch, { valid, override })`: an epic around any `fetch` function (Promise, Observable or plain value).
+- `<TYPE>_INVALID` (when `valid` returns false) and `<TYPE>_CANCEL` (abandons the requests in flight); `override` keeps only the latest request.
+- `createHttpFetch({ defaultHost, jwtGetter })`: the HTTP behaviour of version 7 as an optional `fetch`.
+- TypeScript definitions, a runnable example and a test with a real Redux store.
+- Support for RxJS 6 and 7 and redux-observable 1.2 to 2; CI tests both ends.
+
+### Changed
+
+- **Breaking:** success actions are `{ type, payload, parent }` and error actions `{ type, error, parent }` (were `result` and `source`). See [docs/migration.md](docs/migration.md).
+- **Breaking:** `createBuilder`, `useMocks`, `successTransformer` and `errorTransformer` are gone.
+- **Breaking:** RxJS 5 and redux-observable 0.x are no longer supported (version 7 stays on npm for them).
+- **Breaking:** ESM only, published as the source (no Babel, no `dist`).
+- `query-string` 10 (ESM only); the `decode-uri-component` override is no longer needed.
+
+## [7.0.0] - 2026-12-09
+
+Previous release: RxJS 5, redux-observable 0.x, `createBuilder`.
+
+[Unreleased]: https://github.com/pcmnac/redux-fetch-epic-builder/compare/v7.0.0...HEAD
+[7.0.0]: https://github.com/pcmnac/redux-fetch-epic-builder/releases/tag/v7.0.0

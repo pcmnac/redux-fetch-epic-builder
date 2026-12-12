@@ -26,6 +26,21 @@ jobs:
       - run: npm run check
       - run: npm audit
 
+  # The peer range covers two lines of RxJS and redux-observable; the dev dependencies are the newer ones, so the
+  # older end is installed here without touching package.json.
+  compat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm install --no-save rxjs@6.6.7 redux-observable@1.2.0
+      - run: npm test
+
   dependency-review:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
