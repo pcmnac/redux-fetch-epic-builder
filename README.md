@@ -137,7 +137,7 @@ Version 8 changes the action shape and the API. See [docs/migration.md](./docs/m
 
 ## Documentation
 
-[AGENTS.md](./AGENTS.md) (notes for coding agents), [docs/adr](./docs/adr/README.md) (decision records) and [CONTRIBUTING.md](./CONTRIBUTING.md).
+[AGENTS.md](./AGENTS.md) (notes for coding agents), [llms.txt](./llms.txt), [docs/migration.md](./docs/migration.md), [docs/adr](./docs/adr/README.md) (decision records), [ROADMAP.md](./ROADMAP.md), [GOVERNANCE.md](./GOVERNANCE.md), [CHANGELOG.md](./CHANGELOG.md) and [CONTRIBUTING.md](./CONTRIBUTING.md).
 
 ## Security
 

@@ -1,0 +1,18 @@
+# redux-fetch-epic-builder
+
+> Build redux-observable epics from any fetch function. `buildEpic(type, fetch, { valid, override })` calls `fetch(action, state)` (a Promise, an Observable or a plain value) and emits `<TYPE>_SUCCESS`, `<TYPE>_ERROR` or `<TYPE>_INVALID`; `<TYPE>_CANCEL` stops requests in flight. Native ES modules, TypeScript types, RxJS 6 or 7, redux-observable 1.2 to 2. MIT licensed.
+
+## Documentation
+
+- [README](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/README.md): install, usage, the actions, options, cancelling, the HTTP helper, TypeScript.
+- [Migrating from 7 to 8](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/docs/migration.md): what changed in the API and the action shape.
+- [Type definitions](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/types/index.d.ts): the exact signatures.
+- [Example duck](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/examples/posts-duck.js): actions, reducer and epics for a list of posts.
+- [Decision records](https://github.com/pcmnac/redux-fetch-epic-builder/tree/main/docs/adr): why the peer ranges, the module format and the core are what they are.
+
+## Project
+
+- [Source](https://github.com/pcmnac/redux-fetch-epic-builder)
+- [npm package](https://www.npmjs.com/package/redux-fetch-epic-builder)
+- [Changelog](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/CHANGELOG.md)
+- [Governance and compatibility policy](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/GOVERNANCE.md)
