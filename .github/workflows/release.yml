@@ -73,14 +73,18 @@ jobs:
           upload-artifact: false
           upload-release-assets: false
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        id: attest
         with:
           subject-path: pcmnac-redux-fetch-epic-builder-*.tgz
       - name: Draft release
         env:
           GH_TOKEN: ${{ github.token }}
+          BUNDLE: ${{ steps.attest.outputs.bundle-path }}
         run: |
+          # The Sigstore bundle of the attestation is attached too, so the signature can be checked without GitHub.
+          cp "$BUNDLE" "$(ls pcmnac-redux-fetch-epic-builder-*.tgz).sigstore.json"
           gh release create "$GITHUB_REF_NAME" --draft --verify-tag --generate-notes \
-            pcmnac-redux-fetch-epic-builder-*.tgz SHA256SUMS sbom.cdx.json
+            pcmnac-redux-fetch-epic-builder-*.tgz pcmnac-redux-fetch-epic-builder-*.sigstore.json SHA256SUMS sbom.cdx.json
 
   npm:
     # Off until the repository variable NPM_PUBLISH is "true". Publishes the very tarball that was checked, attested and
