@@ -7,6 +7,8 @@ writes the epic: success, error, validation and cancellation actions, concurrent
 `fetch(action, state)` (a Promise, an Observable or a plain value) and emitting `<TYPE>_SUCCESS`, `<TYPE>_ERROR` or
 `<TYPE>_INVALID`. Native ES modules, TypeScript types included (generated from JSDoc), RxJS 6 or 7, redux-observable 1.2 to 2, MIT licensed.
 
+**Documentation:** <https://pcmnac.github.io/redux-fetch-epic-builder/>: concepts with diagrams, recipes, the API reference and the migration guide.
+
 ## Install
 
 ```sh
@@ -14,12 +16,16 @@ npm install @pcmnac/redux-fetch-epic-builder
 ```
 
 Requirements: `rxjs` `^6.5.0 || ^7.0.0` and `redux-observable` `>=1.2.0 <3` as peer dependencies. The package is ESM only
-(Node 22+ can also `require()` it). With RxJS 6 use a bundler (webpack, Vite, esbuild); with RxJS 7 it also loads directly in Node.
+(Node 22.12+ can also `require()` it). With RxJS 6 use a bundler (webpack, Vite, esbuild); with RxJS 7 it also loads directly in Node.
 
 ## Usage
 
 ```js
-import { buildEpic, successType, errorType } from '@pcmnac/redux-fetch-epic-builder';
+import {
+  buildEpic,
+  successType,
+  errorType,
+} from '@pcmnac/redux-fetch-epic-builder';
 
 const LOAD_USER = 'user/LOAD';
 

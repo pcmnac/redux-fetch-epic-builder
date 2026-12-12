@@ -4,6 +4,8 @@
 
 ## Documentation
 
+- [Documentation site](https://pcmnac.github.io/redux-fetch-epic-builder/): the same content as below, with diagrams; `llms-full.txt` there has every page in one file.
+
 - [README](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/README.md): install, usage, the actions, options, cancelling, the HTTP helper, TypeScript.
 - [Migrating from 7 to 8](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/docs/migration.md): what changed in the API and the action shape.
 - [Source with JSDoc types](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/src/build-epic.js): the exact signatures (the `.d.ts` files are generated from it).

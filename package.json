@@ -50,7 +50,7 @@
     "type": "git",
     "url": "git+https://github.com/pcmnac/redux-fetch-epic-builder.git"
   },
-  "homepage": "https://github.com/pcmnac/redux-fetch-epic-builder/",
+  "homepage": "https://pcmnac.github.io/redux-fetch-epic-builder/",
   "bugs": {
     "url": "https://github.com/pcmnac/redux-fetch-epic-builder/issues"
   },

@@ -1,3 +1,7 @@
+---
+description: 'Migrating from redux-fetch-epic-builder 7 to @pcmnac/redux-fetch-epic-builder 8: the new package name, API and action shape.'
+---
+
 # Migrating from 7 to 8
 
 Version 8 is a rewrite around a `fetch` you provide. Most of the work is renaming.
@@ -37,6 +41,6 @@ Observable or a plain value, and TypeScript types.
 3. In reducers and anywhere else that reads the answers, rename `action.result` to `action.payload` and `action.source` to
    `action.parent`.
 4. Remove `useMocks` and the transformers (see the table).
-5. If you `require()` the package: Node 22+ supports `require()` of ES modules; otherwise use `import`, or stay on version 7.
+5. If you `require()` the package: Node 22.12+ supports `require()` of ES modules; otherwise use `import`, or stay on version 7.
 
 Version 7 remains on npm and keeps working with RxJS 5.

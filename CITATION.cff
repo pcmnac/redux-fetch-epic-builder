@@ -6,6 +6,7 @@ type: software
 authors:
   - family-names: 'Coutinho'
     given-names: 'Paulo'
+url: 'https://pcmnac.github.io/redux-fetch-epic-builder/'
 repository-code: 'https://github.com/pcmnac/redux-fetch-epic-builder'
 license: MIT
 keywords:

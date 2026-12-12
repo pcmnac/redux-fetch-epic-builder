@@ -1,0 +1,70 @@
+site_name: redux-fetch-epic-builder
+site_description: Build redux-observable epics from any fetch function, with success, error, invalid and cancel actions.
+site_url: https://pcmnac.github.io/redux-fetch-epic-builder/
+repo_url: https://github.com/pcmnac/redux-fetch-epic-builder
+repo_name: pcmnac/redux-fetch-epic-builder
+edit_uri: edit/main/docs/
+docs_dir: docs
+strict: true
+
+site_dir: _site
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.sections
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+  palette:
+    - media: '(prefers-color-scheme: light)'
+      scheme: default
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-night
+        name: Dark mode
+    - media: '(prefers-color-scheme: dark)'
+      scheme: slate
+      primary: indigo
+      accent: blue
+      toggle:
+        icon: material/weather-sunny
+        name: Light mode
+
+extra_javascript:
+  - javascripts/mermaid.min.js
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Getting started: getting-started.md
+  - Concepts: concepts.md
+  - API reference: api.md
+  - Recipes: recipes.md
+  - HTTP helper: http.md
+  - Compatibility: compatibility.md
+  - Architecture: architecture.md
+  - Migrating from 7: migration.md
+  - Security: security.md
+  - FAQ and limitations: faq.md
+  - Decisions:
+      - adr/README.md
+      - adr/0001-exact-pins-and-npm-supply-chain.md
+      - adr/0002-keep-rxjs-5-and-redux-observable-0.md
+      - adr/0003-toolchain-babel-8-vitest-eslint-9.md
+      - adr/0004-ci-and-security-scanning.md
+      - adr/0005-agnostic-core-rxjs-6-7.md
+      - adr/0006-native-es-modules-no-build.md
+      - adr/0007-docs-site-on-zensical.md

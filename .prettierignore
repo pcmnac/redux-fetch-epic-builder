@@ -1,2 +1,6 @@
 coverage
 pnpm-lock.yaml
+_site
+docs/javascripts
+types
+.venv-docs

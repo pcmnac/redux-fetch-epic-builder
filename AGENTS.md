@@ -11,7 +11,7 @@ HTTP `fetch` for it.
 - Types are JSDoc in `src/`. `npm run types` generates `types/*.d.ts` (gitignored, shipped in the package); `test/types/usage.js` is compiled against the JSDoc (`npm run test:types`); `scripts/check-pack.mjs` checks the tarball contents.
 - `test/`: Vitest tests. `examples/`: runnable examples, also run by the tests.
 - `.github/workflows/`: `ci.yml` (check, audit, dependency review) and `codeql.yml`.
-- `docs/adr/`: decision records.
+- `docs/`: the documentation site (Zensical, `mkdocs.yml`), with Mermaid diagrams; `docs/adr/` has the decision records. Build it with `pip install --require-hashes -r requirements-docs.txt`, `scripts/fetch-mermaid.sh`, `zensical build --clean`, `python3 scripts/build-ai-files.py`. Recipes shown in the docs are tests in `test/recipes.test.js`.
 
 ## Commands
 

@@ -13,7 +13,10 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Type declarations generated from JSDoc by `tsc` (no hand-written TypeScript), a runnable example and a test with a real Redux store.
 - Support for RxJS 6 and 7 and redux-observable 1.2 to 2; CI tests both ends.
 
+- A documentation site (concepts with diagrams, API reference, recipes, compatibility, architecture, security, FAQ) published on GitHub Pages, with `llms.txt`, `llms-full.txt`, Markdown copies of the pages and JSON-LD. The recipes are tests (`test/recipes.test.js`).
+
 ### Changed
+
 - **The package is now `@pcmnac/redux-fetch-epic-builder`** (scoped). Install and import it by the new name; `redux-fetch-epic-builder` on npm stays at 7.0.0.
 
 - **Breaking:** success actions are `{ type, payload, parent }` and error actions `{ type, error, parent }` (were `result` and `source`). See [docs/migration.md](docs/migration.md).
