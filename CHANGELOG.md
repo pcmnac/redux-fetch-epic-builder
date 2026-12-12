@@ -5,6 +5,19 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [8.1.0] - 2026-12-12
+
+### Added
+
+- AI assistant support in the package: an agent skill (`skills/redux-fetch-epic-builder/SKILL.md`), `llms.txt`, and `@example` blocks in the generated types. A docs page explains how to use them.
+- A Vite example app (`examples/vite-app`) and a comparison page (RTK Query, thunks, listener middleware, sagas).
+- Support for redux-observable 3 (release candidate): the peer range is now `>=1.2.0 <4`.
+
+### Changed
+
+- No runtime dependencies: the query string is built with `URLSearchParams` (arrays repeat the key, `undefined` and `null` are skipped) and `query-string` is gone.
+- Webpack 5 needs `resolve.fullySpecified: false` with RxJS 6 (documented in Compatibility; CI builds with esbuild and webpack).
+
 ## [8.0.0] - 2026-12-12
 
 ### Added
@@ -25,7 +38,6 @@ versions follow [Semantic Versioning](https://semver.org/).
 - **Breaking:** `createBuilder`, `useMocks`, `successTransformer` and `errorTransformer` are gone.
 - **Breaking:** RxJS 5 and redux-observable 0.x are no longer supported (version 7 stays on npm for them).
 - **Breaking:** ESM only, published as the source (no Babel, no `dist`).
-- No runtime dependencies: the query string is built with `URLSearchParams` (arrays repeat the key, `undefined` and `null` are skipped) and `query-string` is gone.
 
 ## [7.0.0] - 2026-12-09
 

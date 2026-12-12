@@ -27,6 +27,6 @@ error, validation and cancellation actions.
 
 - Breaking for version 7 users: the action shape changed (`payload` and `parent` instead of `result` and `source`), the
   `successTransformer`/`errorTransformer` and `useMocks` options are gone (a mock is just another `fetch`), and RxJS 5 is no
-  longer supported. This is version 8.0.0; `docs/migration.md` lists the steps.
+  longer supported. This line starts at version 8.0.0; `docs/migration.md` lists the steps.
 - With RxJS 6 the package needs a bundler (webpack, Vite, esbuild), because `rxjs/operators` has no ESM `exports` map there;
   with RxJS 7 it also loads directly in Node.

@@ -47,5 +47,5 @@ checks the tag, runs the whole check, packs the tarball and creates a draft rele
 attestation. Publishing to npm is a job that runs only when the repository variable `NPM_PUBLISH` is `true` (npm trusted publishing).
 
 To publish a release that already exists to npm (for example after setting up trusted publishing), run the `Release` workflow by hand
-with the tag as input (`gh workflow run release.yml -f tag=v8.0.0`). It verifies the checksum and the provenance attestation of the
+with the tag as input (`gh workflow run release.yml -f tag=v8.1.0`). It verifies the checksum and the provenance attestation of the
 tarball attached to that release and publishes that exact file.
