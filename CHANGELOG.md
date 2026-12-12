@@ -5,6 +5,14 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [8.1.1] - 2026-12-12
+
+### Added
+
+- Property-based tests (fast-check) for `buildEpic` and the query serialization.
+- Releases carry the Sigstore bundle of the provenance attestation (`<tarball>.sigstore.json`).
+- OpenSSF Best Practices (passing), OpenSSF Scorecard and bundler smoke tests in CI.
+
 ## [8.1.0] - 2026-12-12
 
 ### Added

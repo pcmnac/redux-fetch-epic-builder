@@ -1,6 +1,6 @@
 name: Release
 
-# Runs when a version tag is pushed (v8.1.0). Checks that the tag matches package.json, runs the whole check, packs the
+# Runs when a version tag is pushed (v8.1.1). Checks that the tag matches package.json, runs the whole check, packs the
 # tarball, adds a SHA-256 checksum, an SBOM and a build-provenance attestation, and creates a DRAFT release for a maintainer
 # to review and publish. Publishing to npm (with provenance) is a separate job that stays off until the repository variable
 # NPM_PUBLISH is set to "true" and the package has a trusted publisher configured on npmjs.com. Run by hand

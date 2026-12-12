@@ -7,7 +7,7 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@pcmnac/redux-fetch-epic-builder": "8.1.0",
+    "@pcmnac/redux-fetch-epic-builder": "8.1.1",
     "redux": "4.2.1",
     "redux-observable": "2.0.0",
     "rxjs": "7.8.2"
