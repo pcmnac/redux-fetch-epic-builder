@@ -1,4 +1,17 @@
-import queryString from 'query-string';
+/**
+ * Serializes a query object with URLSearchParams: arrays repeat the key, `undefined` and `null` are skipped.
+ * @param {Record<string, any>} query
+ * @returns {string} The query string without the leading `?` (empty when nothing is left).
+ */
+function toQueryString(query) {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(query)) {
+    for (const item of Array.isArray(value) ? value : [value]) {
+      if (item !== undefined && item !== null) params.append(key, String(item));
+    }
+  }
+  return params.toString();
+}
 
 /** A non-2xx answer. */
 class FetchError extends Error {
@@ -20,7 +33,7 @@ class FetchError extends Error {
  * @typedef {object} HttpActionFields
  * @property {string} [host] Overrides `defaultHost`.
  * @property {string} [path]
- * @property {Record<string, any>} [query] Serialized with `query-string`.
+ * @property {Record<string, any>} [query] Serialized with `URLSearchParams` (arrays repeat the key; `undefined` and `null` are skipped).
  * @property {string} [method] Default `get`.
  * @property {BodyInit | null} [body]
  * @property {string} [contentType]
@@ -72,9 +85,8 @@ function createHttpFetch({ defaultHost = '', jwtGetter } = {}) {
       withHeader = true;
     }
 
-    const url = `${host || defaultHost}${path}${
-      query ? `?${queryString.stringify(query)}` : ''
-    }`;
+    const search = query ? toQueryString(query) : '';
+    const url = `${host || defaultHost}${path}${search ? `?${search}` : ''}`;
 
     return fetch(url, {
       mode,

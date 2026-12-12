@@ -25,7 +25,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - **Breaking:** `createBuilder`, `useMocks`, `successTransformer` and `errorTransformer` are gone.
 - **Breaking:** RxJS 5 and redux-observable 0.x are no longer supported (version 7 stays on npm for them).
 - **Breaking:** ESM only, published as the source (no Babel, no `dist`).
-- `query-string` 10 (ESM only); the `decode-uri-component` override is no longer needed.
+- No runtime dependencies: the query string is built with `URLSearchParams` (arrays repeat the key, `undefined` and `null` are skipped) and `query-string` is gone.
 
 ## [7.0.0] - 2026-12-09
 

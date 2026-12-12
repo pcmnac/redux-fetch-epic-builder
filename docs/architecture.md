@@ -15,7 +15,6 @@ flowchart LR
     I --> T[types.js<br/>successType, errorType,<br/>invalidType, cancelType]
     B --> T
     B -. rxjs, redux-observable .-> P[(peer dependencies)]
-    H -. query-string .-> Q[(dependency)]
 ```
 
 - `build-epic.js` is the core and knows nothing about HTTP.
