@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: 'If you use redux-fetch-epic-builder, please cite it as below.'
+title: 'redux-fetch-epic-builder'
+abstract: 'Builds redux-observable epics from any fetch function: success, error, invalid and cancel actions, concurrent or latest-only. Native ES modules with TypeScript types; RxJS 6 or 7.'
+type: software
+authors:
+  - family-names: 'Coutinho'
+    given-names: 'Paulo'
+repository-code: 'https://github.com/pcmnac/redux-fetch-epic-builder'
+license: MIT
+keywords:
+  - redux
+  - redux-observable
+  - rxjs
+  - epic
+  - fetch

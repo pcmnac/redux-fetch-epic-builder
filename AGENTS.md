@@ -28,6 +28,22 @@ HTTP `fetch` for it.
 - GitHub Actions are pinned by commit SHA with a `# vX.Y.Z` comment.
 - Dependabot commits use the `⬆️` prefix. Majors of `query-string`, `redux-observable` and `rxjs` are ignored on purpose.
 - Prettier and ESLint (flat config) are the formatter and linter; follow `.editorconfig`.
+- **Commit messages and PR titles** (squash merges use the PR title) follow the dsplay repositories' style:
+  `<gitmoji> <type>(<scope>): <short imperative message>`, lowercase after the colon, no trailing period. The scope is optional.
+  Keep the `Co-Authored-By` line when an agent wrote the commit. Dependabot keeps `⬆️`.
+
+  | Gitmoji | Type            | Use for                                                            |
+  | ------- | --------------- | ------------------------------------------------------------------ |
+  | ✨      | `feat`          | new capability (`feat!` and a `BREAKING CHANGE:` line for a major) |
+  | 🐛      | `fix`           | bug fix                                                            |
+  | 📝      | `docs`          | documentation, ADRs, examples text                                 |
+  | ✅      | `test`          | tests only                                                         |
+  | ♻️      | `refactor`      | no behavior change                                                 |
+  | 👷      | `ci`            | workflows                                                          |
+  | ⬆️      | `chore(deps)`   | dependency updates                                                 |
+  | 🔧      | `chore`         | config, tooling, housekeeping                                      |
+  | 🔖      | `chore`         | release preparation                                                |
+  | 🔒      | `fix(security)` | security fixes                                                     |
 
 ## Do not
 
