@@ -57,6 +57,7 @@ nav:
   - Compatibility: compatibility.md
   - Architecture: architecture.md
   - Migrating from 7: migration.md
+  - Use with AI assistants: ai.md
   - Security: security.md
   - FAQ and limitations: faq.md
   - Decisions:

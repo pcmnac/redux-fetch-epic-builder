@@ -9,13 +9,15 @@ const files = JSON.parse(out)[0].files.map((f) => f.path);
 const required = [
   'src/index.js',
   'types/index.d.ts',
+  'skills/redux-fetch-epic-builder/SKILL.md',
+  'llms.txt',
   'package.json',
   'README.md',
   'LICENSE',
 ];
 const missing = required.filter((f) => !files.includes(f));
 const unexpected = files.filter(
-  (f) => !/^(src|types)\//.test(f) && !required.includes(f),
+  (f) => !/^(src|types|skills)\//.test(f) && !required.includes(f),
 );
 
 if (missing.length > 0 || unexpected.length > 0) {

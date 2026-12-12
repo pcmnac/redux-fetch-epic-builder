@@ -54,6 +54,11 @@ class FetchError extends Error {
  * Returns a `fetch(action)` function for `buildEpic` that performs the HTTP request an action describes.
  * It resolves with the parsed JSON body; a non-2xx answer rejects with a `FetchError`.
  *
+ * @example
+ * const http = createHttpFetch({ defaultHost: 'https://api.example.com', jwtGetter: () => token });
+ * const loadPosts = buildEpic('posts/LOAD', http);
+ * // dispatch({ type: 'posts/LOAD', path: '/posts', query: { page: 2 } }) calls GET https://api.example.com/posts?page=2
+ *
  * @param {HttpFetchOptions} [options]
  * @returns {(action: HttpAction) => Promise<any>}
  */
