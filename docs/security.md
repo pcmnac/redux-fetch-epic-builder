@@ -50,3 +50,11 @@ To verify a downloaded tarball:
 sha256sum -c SHA256SUMS
 gh attestation verify pcmnac-redux-fetch-epic-builder-8.1.0.tgz --repo pcmnac/redux-fetch-epic-builder
 ```
+
+From 8.1.1 on, the release also carries the Sigstore bundle of the attestation (`<tarball>.sigstore.json`), which lets you verify
+the tarball without asking GitHub:
+
+```sh
+gh attestation verify pcmnac-redux-fetch-epic-builder-8.1.1.tgz --repo pcmnac/redux-fetch-epic-builder \
+  --bundle pcmnac-redux-fetch-epic-builder-8.1.1.tgz.sigstore.json
+```
