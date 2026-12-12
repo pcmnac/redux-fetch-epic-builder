@@ -4,7 +4,7 @@ about: An epic does not emit what you expect, or the package fails to load
 labels: bug
 ---
 
-**Version** (`npm ls redux-fetch-epic-builder rxjs redux-observable`):
+**Version** (`npm ls @pcmnac/redux-fetch-epic-builder rxjs redux-observable`):
 
 **Bundler or runtime** (Vite, webpack, Node version):
 

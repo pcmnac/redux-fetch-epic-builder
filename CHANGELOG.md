@@ -14,6 +14,7 @@ versions follow [Semantic Versioning](https://semver.org/).
 - Support for RxJS 6 and 7 and redux-observable 1.2 to 2; CI tests both ends.
 
 ### Changed
+- **The package is now `@pcmnac/redux-fetch-epic-builder`** (scoped). Install and import it by the new name; `redux-fetch-epic-builder` on npm stays at 7.0.0.
 
 - **Breaking:** success actions are `{ type, payload, parent }` and error actions `{ type, error, parent }` (were `result` and `source`). See [docs/migration.md](docs/migration.md).
 - **Breaking:** `createBuilder`, `useMocks`, `successTransformer` and `errorTransformer` are gone.

@@ -13,6 +13,6 @@
 ## Project
 
 - [Source](https://github.com/pcmnac/redux-fetch-epic-builder)
-- [npm package](https://www.npmjs.com/package/redux-fetch-epic-builder)
+- [npm package](https://www.npmjs.com/package/@pcmnac/redux-fetch-epic-builder)
 - [Changelog](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/CHANGELOG.md)
 - [Governance and compatibility policy](https://raw.githubusercontent.com/pcmnac/redux-fetch-epic-builder/main/GOVERNANCE.md)

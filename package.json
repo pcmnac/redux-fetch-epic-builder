@@ -1,5 +1,5 @@
 {
-  "name": "redux-fetch-epic-builder",
+  "name": "@pcmnac/redux-fetch-epic-builder",
   "description": "Build redux-observable epics from a fetch function: success, error, invalid and cancel actions, concurrent or latest-only.",
   "author": "pcmnac",
   "version": "8.0.0",

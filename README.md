@@ -10,7 +10,7 @@ writes the epic: success, error, validation and cancellation actions, concurrent
 ## Install
 
 ```sh
-npm install redux-fetch-epic-builder
+npm install @pcmnac/redux-fetch-epic-builder
 ```
 
 Requirements: `rxjs` `^6.5.0 || ^7.0.0` and `redux-observable` `>=1.2.0 <3` as peer dependencies. The package is ESM only
@@ -19,7 +19,7 @@ Requirements: `rxjs` `^6.5.0 || ^7.0.0` and `redux-observable` `>=1.2.0 <3` as p
 ## Usage
 
 ```js
-import { buildEpic, successType, errorType } from 'redux-fetch-epic-builder';
+import { buildEpic, successType, errorType } from '@pcmnac/redux-fetch-epic-builder';
 
 const LOAD_USER = 'user/LOAD';
 
@@ -81,7 +81,7 @@ An abandoned request emits nothing.
 `createHttpFetch` returns a `fetch` function that performs the request an action describes:
 
 ```js
-import { buildEpic, createHttpFetch } from 'redux-fetch-epic-builder';
+import { buildEpic, createHttpFetch } from '@pcmnac/redux-fetch-epic-builder';
 
 const http = createHttpFetch({
   defaultHost: 'https://api.example.com',

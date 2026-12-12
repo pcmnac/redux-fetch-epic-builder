@@ -18,6 +18,7 @@ Observable or a plain value, and TypeScript types.
 
 ## Steps
 
+0. Rename the dependency: version 8 is published as `@pcmnac/redux-fetch-epic-builder`. Run `npm uninstall redux-fetch-epic-builder && npm install @pcmnac/redux-fetch-epic-builder`, and change the imports.
 1. Upgrade `rxjs` (6.5+ or 7) and `redux-observable` (1.2+) in your app. Epics written for redux-observable 0.x must be moved to the
    new API (`createEpicMiddleware` plus `epicMiddleware.run(rootEpic)`) and to RxJS pipeable operators. That is a change in
    your application, not in this library.
