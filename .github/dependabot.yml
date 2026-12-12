@@ -35,6 +35,9 @@ updates:
         update-types: ['version-update:semver-major']
       - dependency-name: 'rxjs'
         update-types: ['version-update:semver-major']
+      # redux-observable 1 and 2 declare redux 4 as a peer: npm ci fails with ERESOLVE on redux 5 (dev dependency of the tests).
+      - dependency-name: 'redux'
+        update-types: ['version-update:semver-major']
 
   # Actions are pinned as `uses: owner/repo@<sha> # vX.Y.Z`; Dependabot bumps SHA + comment together.
   - package-ecosystem: 'github-actions'
