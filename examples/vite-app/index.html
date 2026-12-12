@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>redux-fetch-epic-builder + Vite</title>
+    <style>
+      body {
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        max-width: 40rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      button {
+        font: inherit;
+        padding: 0.25rem 0.75rem;
+      }
+      #status {
+        color: #555;
+        min-height: 1.5em;
+      }
+      #log {
+        font:
+          13px/1.4 ui-monospace,
+          monospace;
+        background: #f4f4f4;
+        padding: 0.5rem;
+        max-height: 10rem;
+        overflow: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Posts</h1>
+    <p>
+      <button id="prev">Previous</button>
+      <button id="next">Next</button>
+      <button id="cancel">Cancel</button>
+      Page <strong id="page">1</strong>
+    </p>
+    <p id="status" role="status"></p>
+    <ul id="posts"></ul>
+    <h2>Actions</h2>
+    <pre id="log"></pre>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

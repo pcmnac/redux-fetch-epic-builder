@@ -54,6 +54,7 @@ nav:
   - API reference: api.md
   - Recipes: recipes.md
   - HTTP helper: http.md
+  - Comparison: comparison.md
   - Compatibility: compatibility.md
   - Architecture: architecture.md
   - Migrating from 7: migration.md

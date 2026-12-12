@@ -10,6 +10,7 @@ export default [
       '_site/',
       'docs/javascripts/',
       'types/',
+      'examples/vite-app/dist/',
     ],
   },
   js.configs.recommended,

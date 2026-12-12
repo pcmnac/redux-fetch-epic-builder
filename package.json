@@ -31,7 +31,8 @@
     "test:coverage": "vitest run --coverage",
     "test:publint": "publint --strict",
     "test:attw": "attw --pack . --profile esm-only",
-    "test:smoke": "node scripts/smoke-bundler.mjs esbuild 7.8.2 2.0.0"
+    "test:smoke": "node scripts/smoke-bundler.mjs esbuild 7.8.2 2.0.0",
+    "test:example": "node scripts/build-example.mjs"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
