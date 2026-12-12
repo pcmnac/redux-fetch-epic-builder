@@ -1,6 +1,6 @@
 # 0003. Toolchain: Babel 8, Vitest, ESLint 9, Prettier
 
-- Status: Accepted
+- Status: Superseded by 0006 (the Babel part; Vitest, ESLint and Prettier stay)
 - Date: 2026-12-09
 
 ## Context

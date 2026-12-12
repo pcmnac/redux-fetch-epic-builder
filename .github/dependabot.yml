@@ -30,8 +30,7 @@ updates:
     labels:
       - 'dependencies'
     ignore:
-      - dependency-name: 'query-string'
-        update-types: ['version-update:semver-major']
+      # The peer ranges are a decision (ADR 0005): rxjs 8 and redux-observable 3 need a new one.
       - dependency-name: 'redux-observable'
         update-types: ['version-update:semver-major']
       - dependency-name: 'rxjs'

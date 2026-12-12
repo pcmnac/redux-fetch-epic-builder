@@ -10,7 +10,7 @@ Requires Node.js >= 22 and npm (version pinned in `package.json`). Install with 
 npm run check
 ```
 
-This runs ESLint, Prettier (check only), the Vitest suite and the Babel build. CI runs the same command plus `npm audit`.
+This runs ESLint, Prettier (check only), the Vitest suite, the generation of the type declarations from JSDoc, the type test and a check of the package contents. CI runs the same command plus `npm audit`.
 Use `npm run format` to fix formatting.
 
 ## Flow

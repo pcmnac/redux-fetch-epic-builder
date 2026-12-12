@@ -3,7 +3,7 @@ import prettier from 'eslint-config-prettier';
 import globals from 'globals';
 
 export default [
-  { ignores: ['dist-es6/', 'dist-modules/', 'coverage/', 'node_modules/'] },
+  { ignores: ['coverage/', 'node_modules/'] },
   js.configs.recommended,
   {
     files: ['**/*.{js,mjs}'],

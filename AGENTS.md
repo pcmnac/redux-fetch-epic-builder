@@ -1,21 +1,23 @@
 # AGENTS.md
 
-`redux-fetch-epic-builder` is a small npm library: `createBuilder`, `successType` and `errorType` build generic
-`redux-observable` epics that perform `fetch` for an action and emit `<TYPE>_SUCCESS` or `<TYPE>_ERROR`.
+`redux-fetch-epic-builder` is a small npm library (native ES modules, no build). `buildEpic(type, fetch, { valid, override })`
+builds a `redux-observable` epic around any `fetch` function (Promise, Observable or plain value) and emits
+`<TYPE>_SUCCESS`, `<TYPE>_ERROR` or `<TYPE>_INVALID`; `<TYPE>_CANCEL` stops requests in flight. `createHttpFetch` is an optional
+HTTP `fetch` for it.
 
 ## Layout
 
-- `src/index.js`: the whole library.
-- `test/index.test.js`: Vitest tests.
-- `dist-es6/`, `dist-modules/`: Babel output (ESM and CJS), not committed.
+- `src/`: the library, published as is: `build-epic.js` (core), `http.js` (optional HTTP fetch), `types.js` (derived action types), `index.js`.
+- Types are JSDoc in `src/`. `npm run types` generates `types/*.d.ts` (gitignored, shipped in the package); `test/types/usage.js` is compiled against the JSDoc (`npm run test:types`); `scripts/check-pack.mjs` checks the tarball contents.
+- `test/`: Vitest tests. `examples/`: runnable examples, also run by the tests.
 - `.github/workflows/`: `ci.yml` (check, audit, dependency review) and `codeql.yml`.
 - `docs/adr/`: decision records.
 
 ## Commands
 
 - `npm ci`: install (npm only, lockfile is `package-lock.json`).
-- `npm run check`: lint, format check, tests and build. This is what CI runs; run it before a PR.
-- `npm run lint`, `npm run format` (writes), `npm run format:check`, `npm test`, `npm run build`.
+- `npm run check`: lint, format check, tests, type generation, type test and package check. This is what CI runs; run it before a PR.
+- `npm run lint`, `npm run format` (writes), `npm run format:check`, `npm test`, `npm run types`, `npm run test:types`, `npm run test:pack`.
 
 ## Conventions
 
@@ -29,9 +31,11 @@
 
 ## Do not
 
+- Do not write `.ts` or `.d.ts` by hand: document the API with JSDoc in `src/`.
 - Do not add `^`, `~` or `*` ranges, or loosen `.npmrc`.
 - Do not switch package manager or commit a different lockfile.
-- Do not upgrade `rxjs` or `redux-observable` past the 5.x / 0.x line: the code needs RxJS 5 prototype operators and `ofType`.
-- Do not bump `query-string` to 9+ (ESM-only; the CJS build needs 7.x).
+- Do not add a build step or Babel: the package ships `src/` as native ES modules (ADR 0006).
+- Keep the code working on both ends of the peer range: RxJS 6 + redux-observable 1.2 and RxJS 7 + redux-observable 2 (CI tests both). Import operators from `rxjs/operators`; do not use `ActionsObservable`.
+- Do not bump `redux-observable` to 3 until it is stable; do not bump `rxjs` to 8 without a new ADR.
 - Do not commit secrets or `.env` files.
 - Do not push to `main`; open a PR.

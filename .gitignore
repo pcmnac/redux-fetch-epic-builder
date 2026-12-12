@@ -1,6 +1,4 @@
 node_modules/
-dist-es6/
-dist-modules/
 coverage/
 *.tsbuildinfo
 npm-debug.log*
@@ -13,3 +11,4 @@ pnpm-debug.log*
 .vscode/
 *.swp
 .DS_Store
+/types/
