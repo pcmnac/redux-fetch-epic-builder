@@ -30,13 +30,8 @@ updates:
     labels:
       - 'dependencies'
     ignore:
-      # The peer ranges are a decision (ADR 0005): rxjs 8 and redux-observable 3 need a new one.
-      - dependency-name: 'redux-observable'
-        update-types: ['version-update:semver-major']
+      # The peer ranges are a decision (ADR 0005): rxjs 8 needs a new one.
       - dependency-name: 'rxjs'
-        update-types: ['version-update:semver-major']
-      # redux-observable 1 and 2 declare redux 4 as a peer: npm ci fails with ERESOLVE on redux 5 (dev dependency of the tests).
-      - dependency-name: 'redux'
         update-types: ['version-update:semver-major']
 
   # Actions are pinned as `uses: owner/repo@<sha> # vX.Y.Z`; Dependabot bumps SHA + comment together.

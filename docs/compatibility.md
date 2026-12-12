@@ -8,13 +8,14 @@ description: 'Which versions of RxJS, redux-observable, Node and bundlers work w
 
 The epic is tested on both ends of the supported range, in CI and in the test suite.
 
-| RxJS       | redux-observable | Status                                                     |
-| ---------- | ---------------- | ---------------------------------------------------------- |
-| 6.5 to 6.x | 1.2 to 1.x       | Supported (tested on 6.6.7 and 1.2.0)                      |
-| 7.x        | 2.x              | Supported (tested on 7.8.2 and 2.0.0)                      |
-| 7.x        | 1.x              | Not a valid pair (redux-observable 1 needs RxJS 6)         |
-| 5.x        | 0.x              | Not supported, use version 7 of the package                |
-| 8.x        | 3.x              | Not yet: waiting for stable releases and a decision record |
+| RxJS       | redux-observable        | Status                                              |
+| ---------- | ----------------------- | --------------------------------------------------- |
+| 6.5 to 6.x | 1.2 to 1.x              | Supported (tested on 6.6.7 and 1.2.0)               |
+| 7.x        | 2.x                     | Supported (tested on 7.8.2 and 2.0.0)               |
+| 7.x        | 3.0 (release candidate) | Supported (tested on 7.8.2 and 3.0.0-rc.3, redux 5) |
+| 7.x        | 1.x                     | Not a valid pair (redux-observable 1 needs RxJS 6)  |
+| 5.x        | 0.x                     | Not supported, use version 7 of the package         |
+| 8.x        | -                       | Not yet: needs a decision record (ADR 0005)         |
 
 ```mermaid
 flowchart TD
@@ -25,7 +26,7 @@ flowchart TD
     C --> OK
 ```
 
-The peer ranges are `rxjs ^6.5.0 || ^7.0.0` and `redux-observable >=1.2.0 <3`.
+The peer ranges are `rxjs ^6.5.0 || ^7.0.0` and `redux-observable >=1.2.0 <4`.
 
 ## How the package is shipped
 

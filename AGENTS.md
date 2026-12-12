@@ -26,7 +26,7 @@ HTTP `fetch` for it.
   No dependency lifecycle scripts run; do not add `postinstall`-style scripts.
 - Node >= 22 (`engines`), npm pinned in `packageManager`.
 - GitHub Actions are pinned by commit SHA with a `# vX.Y.Z` comment.
-- Dependabot commits use the `⬆️` prefix. Majors of `redux-observable`, `rxjs` and `redux` are ignored on purpose (ADR 0005; redux-observable still needs redux 4).
+- Dependabot commits use the `⬆️` prefix. Majors of `rxjs` are ignored on purpose (ADR 0005).
 - Prettier and ESLint (flat config) are the formatter and linter; follow `.editorconfig`.
 - **Commit messages and PR titles** (squash merges use the PR title) follow the dsplay repositories' style:
   `<gitmoji> <type>(<scope>): <short imperative message>`, lowercase after the colon, no trailing period. The scope is optional
@@ -56,7 +56,7 @@ HTTP `fetch` for it.
 - Do not add `^`, `~` or `*` ranges, or loosen `.npmrc`.
 - Do not switch package manager or commit a different lockfile.
 - Do not add a build step or Babel: the package ships `src/` as native ES modules (ADR 0006).
-- Keep the code working on both ends of the peer range: RxJS 6 + redux-observable 1.2 and RxJS 7 + redux-observable 2 (CI tests both). Import operators from `rxjs/operators`; do not use `ActionsObservable`.
-- Do not bump `redux-observable` to 3 until it is stable; do not bump `rxjs` to 8 without a new ADR.
+- Keep the code working on both ends of the peer range: RxJS 6 + redux-observable 1.2, RxJS 7 + redux-observable 2 and redux-observable 3 (CI tests all three). Import operators from `rxjs/operators`; do not use `ActionsObservable`.
+- Do not bump `rxjs` to 8 without a new ADR.
 - Do not commit secrets or `.env` files.
 - Do not push to `main`; open a PR.

@@ -11,7 +11,7 @@ npm install @pcmnac/redux-fetch-epic-builder
 ```
 
 The package needs two peer dependencies, which your app already has if it uses redux-observable: `rxjs` (`^6.5.0 || ^7.0.0`) and
-`redux-observable` (`>=1.2.0 <3`). It is ESM only; see [Compatibility](compatibility.md) for bundlers and Node.
+`redux-observable` (`>=1.2.0 <4`). It is ESM only; see [Compatibility](compatibility.md) for bundlers and Node.
 
 ## A first epic
 
