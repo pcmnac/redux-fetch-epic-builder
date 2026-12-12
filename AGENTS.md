@@ -26,11 +26,12 @@ HTTP `fetch` for it.
   No dependency lifecycle scripts run; do not add `postinstall`-style scripts.
 - Node >= 22 (`engines`), npm pinned in `packageManager`.
 - GitHub Actions are pinned by commit SHA with a `# vX.Y.Z` comment.
-- Dependabot commits use the `⬆️` prefix. Majors of `query-string`, `redux-observable` and `rxjs` are ignored on purpose.
+- Dependabot commits use the `⬆️` prefix. Majors of `redux-observable` and `rxjs` are ignored on purpose (ADR 0005).
 - Prettier and ESLint (flat config) are the formatter and linter; follow `.editorconfig`.
 - **Commit messages and PR titles** (squash merges use the PR title) follow the dsplay repositories' style:
-  `<gitmoji> <type>(<scope>): <short imperative message>`, lowercase after the colon, no trailing period. The scope is optional.
-  Keep the `Co-Authored-By` line when an agent wrote the commit. Dependabot keeps `⬆️`.
+  `<gitmoji> <type>(<scope>): <short imperative message>`, lowercase after the colon, no trailing period. The scope is optional
+  (`📝 docs: ...`). A ticket id goes last in brackets: `[DSP-1697]`. Keep the `Co-Authored-By` line when an agent wrote the commit.
+  Dependabot keeps `⬆️`.
 
   | Gitmoji | Type            | Use for                                                            |
   | ------- | --------------- | ------------------------------------------------------------------ |
@@ -43,7 +44,11 @@ HTTP `fetch` for it.
   | ⬆️      | `chore(deps)`   | dependency updates                                                 |
   | 🔧      | `chore`         | config, tooling, housekeeping                                      |
   | 🔖      | `chore`         | release preparation                                                |
+  | 🔥      | `chore`         | removing code or files                                             |
   | 🔒      | `fix(security)` | security fixes                                                     |
+  | 💄      | `style`         | formatting, docs site look                                         |
+
+  Examples: `✨ feat: add a retry option`, `🐛 fix(http): send the token only when asked`.
 
 ## Do not
 
